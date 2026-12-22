@@ -1,0 +1,31 @@
+{
+    "jobs": {
+        "hourly-sync": {
+            "alert_channels": [
+                "webhook"
+            ],
+            "drift_factor": 1.5,
+            "drift_min_samples": 5,
+            "drift_warning": false,
+            "grace_seconds": 900,
+            "interval_seconds": 3600,
+            "metric_name": "value",
+            "min_metric": null,
+            "remind_every_seconds": 21600
+        },
+        "nightly-backup": {
+            "alert_channels": [
+                "telegram",
+                "log"
+            ],
+            "drift_factor": 1.5,
+            "drift_min_samples": 5,
+            "drift_warning": true,
+            "grace_seconds": 7200,
+            "interval_seconds": 86400,
+            "metric_name": "files",
+            "min_metric": 1,
+            "remind_every_seconds": 86400
+        }
+    }
+}

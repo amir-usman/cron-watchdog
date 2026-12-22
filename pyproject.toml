@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cron-watchdog"
+version = "0.1.0"
+description = "Self-hosted dead-man's switch for cron jobs: silence alerts, output sanity checks, likely-cause summaries and agent-readable health reports. Standard library only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Amir Usman" }]
+keywords = ["cron", "monitoring", "heartbeat", "dead-mans-switch",
+            "scheduled-jobs", "alerts", "automation", "ai-agent"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.scripts]
+cron-watchdog = "cron_watchdog:main"
+
+[project.urls]
+Homepage = "https://github.com/amir-usman/cron-watchdog"
+Repository = "https://github.com/amir-usman/cron-watchdog"
+
+# The single module lives in bin/ so the repo also works as a plain
+# clone-and-run script with no installation step.
+[tool.setuptools]
+package-dir = { "" = "bin" }
+py-modules = ["cron_watchdog"]
