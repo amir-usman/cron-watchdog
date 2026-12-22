@@ -1,0 +1,11 @@
+# /etc/systemd/system/cron-watchdog.service
+[Unit]
+Description=Cron Watchdog check (alert on overdue jobs)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/you/cron-watchdog
+ExecStart=/usr/bin/python3 bin/cron_watchdog.py check
+# Alert secrets live here, never in config:
+EnvironmentFile=/etc/cron-watchdog.env

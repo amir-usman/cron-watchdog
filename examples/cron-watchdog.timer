@@ -1,0 +1,10 @@
+# /etc/systemd/system/cron-watchdog.timer
+[Unit]
+Description=Run Cron Watchdog every minute
+
+[Timer]
+OnCalendar=minutely
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,15 @@
+# Cron Watchdog — example crontab lines
+# Adjust paths to where you cloned the repo.
+
+# 1) Your existing job, with ONE ping line added at the end.
+#    The ping only runs if the job succeeds (&&), and carries an
+#    output count so "ran but produced nothing" also alerts.
+0 3 * * * /home/you/backup.sh && python3 /home/you/cron-watchdog/bin/cron_watchdog.py ping nightly-backup --metric "$(ls /backups | wc -l)"
+
+# 2) The checker, every minute. This is what sends alerts.
+* * * * * cd /home/you/cron-watchdog && python3 bin/cron_watchdog.py check >> watchdog.log 2>&1
+
+# Register the job once (or use the setup wizard instead):
+#   python3 bin/cron_watchdog.py add nightly-backup --every 1d --grace 2h \
+#       --channels telegram,log --min-metric 1 --metric-name files \
+#       --drift-warning
